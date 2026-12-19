@@ -1,6 +1,6 @@
 import Mustache from 'mustache';
 
-import { ByteFormatter } from '../../../byte.js';
+import { ByteFormatter } from '../../byte.js';
 import { basename, join } from 'path';
 import { readFileSync } from 'fs';
 

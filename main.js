@@ -1,6 +1,6 @@
 import { LogicalSizeScanner } from './scanners/logical-size.js';
 import { LinuxStrategyFactory } from './scanners/strategies/linux/index.js';
-import { LogicalSizeHtmlFormatter } from './formatters/logical-size/html/formatter.js';
+import { LogicalSizeHtmlFormatter } from './formatters/html/logical-size.js';
 
 const path = process.argv[2];
 
