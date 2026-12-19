@@ -1,16 +1,17 @@
-import {
-  LinuxStrategyFactory
-} from './strategies/linux/index.js';
 import { lstatSync } from 'fs';
 
 export class LogicalSizeScanner {
-  static errors = [];
-  static visited = new Set();
+  #errors = [];
+  visited = new Set();
 
-  static scan(path, { recursive = false } = {}) {
-    const strategy = LinuxStrategyFactory.create(path);
+  constructor(strategyFactory) {
+    this.strategyFactory = strategyFactory;
+  }
 
+  scan(path, { recursive = false } = {}) {
     try {
+      const strategy = this.strategyFactory.create(path);
+
       const entryStats = lstatSync(path);
       const entryId = `${entryStats.dev}:${entryStats.ino}`;
 
@@ -18,9 +19,17 @@ export class LogicalSizeScanner {
 
       return strategy.scan(path, this, { recursive });
     } catch (error) {
-      this.errors.push([path, error.code]);
+      this.#errors.push([path, error.code]);
 
       return null;
     }
+  }
+
+  resetErrors() {
+    this.#errors.length = 0;
+  }
+
+  get errors() {
+    return this.#errors;
   }
 }

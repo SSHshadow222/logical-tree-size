@@ -32,7 +32,7 @@ export class SymlinkStrategy extends BaseStrategy {
         return result;
       }
 
-      result[3] = target;
+      result[3] = [target];
       result[2] += target[2];
     }
 
