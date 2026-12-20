@@ -1,0 +1,19 @@
+* {
+  font-family: monospace;
+  background-color: black;
+  color: white;
+  margin: 0;
+  padding: 0;
+}
+
+details details,
+p,
+strong,
+u {
+  margin-left: 32px;
+}
+
+strong {
+  display: inline-block;
+  margin-top: 8px;
+}

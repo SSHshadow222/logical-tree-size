@@ -1,12 +1,33 @@
 import { LogicalSizeScanner } from './scanners/logical-size.js';
 import { LinuxStrategyFactory } from './scanners/strategies/linux/index.js';
-import { LogicalSizeHtmlFormatter } from './formatters/html/logical-size.js';
+import { HtmlPresentation } from './presentations/html/presentation.js';
 
 const path = process.argv[2];
 
+let start = Date.now();
+
 const scanner = new LogicalSizeScanner(LinuxStrategyFactory);
-const formatter = LogicalSizeHtmlFormatter;
 const result = scanner.scan(path, { recursive: true });
 
-console.log(`<style>* { font-family: monospace; background-color: black; color: white; margin: 0; padding: 0 } details details, p, strong, u { margin-left: 32px } strong { display: inline-block; margin-top: 8px }</style>`);
-console.log(formatter.format(result));
+console.log(`Scanned in ${Date.now() - start}ms`);
+
+start = Date.now();
+
+function sort(nestArr) {
+  if (!nestArr) return;
+
+  nestArr.sort((a, b) => b[2] - a[2]);
+  nestArr.forEach(arr => sort(arr[3]));
+}
+
+sort(result[3]);
+
+console.log(`Sorted in ${Date.now() - start}ms`);
+
+start = Date.now();
+
+const presentation = new HtmlPresentation();
+
+presentation.display(result);
+
+console.log(`Presented in ${Date.now() - start}ms`);
