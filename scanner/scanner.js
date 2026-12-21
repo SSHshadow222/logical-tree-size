@@ -1,6 +1,6 @@
 import { lstatSync } from 'fs';
 
-export class LogicalSizeScanner {
+export class Scanner {
   #errors = [];
   visited = new Set();
 
